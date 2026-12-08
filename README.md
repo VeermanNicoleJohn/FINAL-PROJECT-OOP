@@ -12,13 +12,18 @@ FEATURES (DONE)
 - Sample menu items stored in an array when the program starts
 - View the menu with code, name, category, price and stock
 - Abstract class MenuItem with subclasses Meal and Drink
-
-FEATURES (IN PROGRESS)
+- - Menu-driven console program that repeats until Exit
+- Sample menu items stored in an array when the program starts
+- View the menu with code, name, category, price and stock
+- Abstract class MenuItem with subclasses Meal and Drink
 - Place an order with item code and quantity
 - Reduce stock after ordering
 - Discountable interface and discount on the receipt
 - Receipt with subtotal, discount and total
 - Reject invalid item codes and quantities above stock
+
+FEATURES (IN PROGRESS)
+- Class diagram (to be added)
 
 HOW TO RUN
 javac *.java
@@ -33,7 +38,9 @@ CLASS PLAN
 CONTRIBUTIONS DECEMBER 7
 - Veerman Nicole John: (- Starter code (MenuItem, Meal, Drink, basic OrderingApp menu) was created with AI assistance (Claude).
   compiled and tested the starter code, set up the Git repository, resolved the merge and pushed the first commit)
-- Abalde Denise Keen: (write what you coded)
+- Abalde Denise Keen: Implemented the complete ordering transaction workflow. Added the `placeOrder()` method including user input validation (checking if item codes exist and if stock is sufficient). Updated the `MenuItem` class with a setter for encapsulation. Created the `Discountable` interface and implemented the 10% discount logic. Computed and printed the final receipt with subtotal, discount, and total. Debugged and resolved Android terminal/file system issues to successfully push the final code to GitHub.
 
 ACKNOWLEDGMENT
-AI (Claude) helped create the starter code. We review and explain all of it ourselves.
+AI (Claude) helped create the starter code. 
+used AI (DeepSeek) to assist in implementing the order processing logic, discount interface, and debugging
+We review and explain all of it ourselves.
