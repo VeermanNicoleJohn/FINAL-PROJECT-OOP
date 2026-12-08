@@ -24,4 +24,8 @@ public abstract class MenuItem {
     public void displayInfo() {
         System.out.println(code + "  " + name + "  " + category + "  " + price + "  stock: " + stock);
     }
+
+         public void setStock(int newStock) {
+    this.stock = newStock;
+    }
 }

@@ -9,7 +9,7 @@ public class OrderingApp {
         boolean running = true;
 
         while (running) {
-            System.out.println("\n[1] View menu  [0] Exit");
+            System.out.println("\n[1] View menu  [2] Place order  [0] Exit");
             System.out.print("Choose: ");
             String choice = sc.nextLine();
 
@@ -19,6 +19,9 @@ public class OrderingApp {
                         item.displayInfo();
                     }
                     break;
+                case "2":
+                    placeOrder();
+                    break;
                 case "0":
                     running = false;
                     break;
@@ -26,6 +29,60 @@ public class OrderingApp {
                     System.out.println("Invalid choice.");
             }
         }
+    }
+
+    static void placeOrder() {
+        System.out.print("Enter Item Code: ");
+        String code = sc.nextLine();
+
+        MenuItem selectedItem = null;
+        for (MenuItem item : menu) {
+            if (item.getCode().equalsIgnoreCase(code)) {
+                selectedItem = item;
+                break;
+            }
+        }
+
+        if (selectedItem == null) {
+            System.out.println("Error: Item code not found.");
+            return;
+        }
+
+        System.out.print("Enter Quantity: ");
+        int qty = Integer.parseInt(sc.nextLine());
+
+        if (qty <= 0) {
+            System.out.println("Error: Quantity must be 1 or more.");
+            return;
+        }
+        if (qty > selectedItem.getStock()) {
+            System.out.println("Error: Not enough stock. Only " + selectedItem.getStock() + " left.");
+            return;
+        }
+
+        // 1. Reduce Stock (Encapsulation)
+        selectedItem.setStock(selectedItem.getStock() - qty);
+
+        // 2. Compute Price (Polymorphism)
+        double subtotal = selectedItem.computePrice(qty);
+
+        // 3. Apply Discount (Interface)
+        Discountable discounter = new Discountable() {
+            @Override
+            public double applyDiscount(double amount) {
+                if (amount >= 500) return amount * 0.10; // 10% off if 500+
+                return 0.0;
+            }
+        };
+        double discount = discounter.applyDiscount(subtotal);
+        double total = subtotal - discount;
+
+        // 4. Print Receipt
+        System.out.println("\n--- RECEIPT ---");
+        System.out.println(selectedItem.getName() + " x" + qty + " = PHP " + subtotal);
+        System.out.println("Discount: PHP " + discount);
+        System.out.println("TOTAL: PHP " + total);
+        System.out.println("---------------\n");
     }
 
     static void loadSampleData() {
