@@ -38,8 +38,12 @@ CLASS PLAN
   
 
 CONTRIBUTIONS DECEMBER 7 - 10
-- Veerman Nicole John: (- Starter code (MenuItem, Meal, Drink, basic OrderingApp menu) was created with AI assistance (Claude).
-  compiled and tested the starter code, set up the Git repository, resolved the merge and pushed the first commit)
+Veerman Nicole John:
+- Set up the Git repository, resolved the merge and pushed the first commit
+- Compiled and tested the starter code (MenuItem, Meal, Drink, basic OrderingApp menu), which was created with AI assistance (Claude)
+- Added the "Viewing Menu" and "Place Order" screens in OrderingApp (AI suggested the layout)
+- Fixed the crash when a letter is typed as quantity, using try/catch (AI suggested the fix)
+- Tested wrong menu numbers, wrong item codes and wrong quantities
 - Abalde Denise Keen: Implemented the complete ordering transaction workflow. Added the `placeOrder()` method including user input validation (checking if item codes exist and if stock is sufficient). Updated the `MenuItem` class with a setter for encapsulation. Created the `Discountable` interface and implemented the 10% discount logic. Computed and printed the final receipt with subtotal, discount, and total. Debugged and resolved Android terminal/file system issues to successfully push the final code to GitHub. Additionally, implemented the cancelOrder() feature to restore stock and redesigned the console interface for a cleaner user experience.
 
 ACKNOWLEDGMENT
