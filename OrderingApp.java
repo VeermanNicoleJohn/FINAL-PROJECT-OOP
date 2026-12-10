@@ -3,13 +3,22 @@ import java.util.Scanner;
 public class OrderingApp {
     static Scanner sc = new Scanner(System.in);
     static MenuItem[] menu = new MenuItem[4];
+    static MenuItem lastOrderedItem = null;
+static int lastOrderedQty = 0;   
 
     public static void main(String[] args) {
         loadSampleData();
         boolean running = true;
 
         while (running) {
-            System.out.println("\n[1] View menu  [2] Place order  [0] Exit");
+            System.out.println("\n===================================");
+            System.out.println("           MAIN MENU");
+            System.out.println("===================================");
+            System.out.println("[1] View Menu");
+            System.out.println("[2] Place Order");
+            System.out.println("[3] Cancel Last Order");
+            System.out.println("[0] Exit");
+            System.out.println("===================================");
             System.out.print("Choose: ");
             String choice = sc.nextLine();
 
@@ -21,6 +30,9 @@ public class OrderingApp {
                     break;
                 case "2":
                     placeOrder();
+                    break;
+                case "3":
+                    cancelOrder();
                     break;
                 case "0":
                     running = false;
@@ -83,8 +95,27 @@ public class OrderingApp {
         System.out.println("Discount: PHP " + discount);
         System.out.println("TOTAL: PHP " + total);
         System.out.println("---------------\n");
-    }
 
+        // SAVE THE ORDER FOR CANCELLATION
+    lastOrderedItem = selectedItem;
+    lastOrderedQty = qty;
+    } 
+      static void cancelOrder() {
+    System.out.println("\n--- CANCEL ORDER ---");
+    if (lastOrderedItem == null) {
+        System.out.println("Error: No recent order to cancel.");
+        return;
+    }
+    // Add the stock back
+    lastOrderedItem.setStock(lastOrderedItem.getStock() + lastOrderedQty);
+    
+    System.out.println("Successfully cancelled: " + lastOrderedItem.getName() + " x" + lastOrderedQty);
+    System.out.println("Stock has been restored.");
+
+    // Clear the memory so they can't cancel twice
+    lastOrderedItem = null;
+    lastOrderedQty = 0;
+ }
     static void loadSampleData() {
         menu[0] = new Meal("M01", "Chicken Adobo", 70, 10);
         menu[1] = new Meal("M02", "Pork Sinigang", 80, 8);
