@@ -23,11 +23,17 @@ static int lastOrderedQty = 0;
             String choice = sc.nextLine();
 
             switch (choice) {
-                case "1":
-                    for (MenuItem item : menu) {
-                        item.displayInfo();
-                    }
-                    break;
+               case "1":
+                  System.out.println("\n===================================");
+                  System.out.println("          VIEWING MENU");
+                  System.out.println("===================================");
+                  for (MenuItem item : menu) {
+                  item.displayInfo();
+                  }
+                  System.out.println("===================================");
+                  System.out.print("Press Enter to go back to the main menu...");
+                  sc.nextLine();
+                  break;                
                 case "2":
                     placeOrder();
                     break;
@@ -44,6 +50,9 @@ static int lastOrderedQty = 0;
     }
 
     static void placeOrder() {
+         System.out.println("\n===================================");
+         System.out.println("           PLACE ORDER");
+         System.out.println("===================================");
         System.out.print("Enter Item Code: ");
         String code = sc.nextLine();
 
@@ -61,7 +70,13 @@ static int lastOrderedQty = 0;
         }
 
         System.out.print("Enter Quantity: ");
-        int qty = Integer.parseInt(sc.nextLine());
+        int qty;
+        try {
+          qty = Integer.parseInt(sc.nextLine());
+          } catch (NumberFormatException e) {
+          System.out.println("Error: Please enter a whole number.");
+         return;
+}
 
         if (qty <= 0) {
             System.out.println("Error: Quantity must be 1 or more.");
