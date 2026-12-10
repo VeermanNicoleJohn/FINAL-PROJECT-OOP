@@ -24,8 +24,6 @@ FEATURES (DONE)
 - Clean console UI with borders and separated sections
 - Cancel Last Order feature (restores stock)
 
-FEATURES (IN PROGRESS)
-- Class diagram (to be added)
 
 HOW TO RUN
 javac *.java
@@ -36,6 +34,8 @@ CLASS PLAN
 - Meal and Drink (subclasses)
 - Discountable (interface, to be added)
 - OrderingApp (main class)
+- Class Diagram (see uml_class_diagram.png in repo)
+  
 
 CONTRIBUTIONS DECEMBER 7 - 10
 - Veerman Nicole John: (- Starter code (MenuItem, Meal, Drink, basic OrderingApp menu) was created with AI assistance (Claude).
@@ -45,4 +45,4 @@ CONTRIBUTIONS DECEMBER 7 - 10
 ACKNOWLEDGMENT
 AI (Claude) helped create the starter code. 
 used AI (DeepSeek) to assist in implementing the order processing logic, discount interface, and debugging
-We review and explain all of it ourselves.
+We reviewed and tested all the code submitted. We will explain each part of it during the defense.
