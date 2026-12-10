@@ -32,7 +32,7 @@ java OrderingApp
 CLASS PLAN
 - MenuItem (abstract parent)
 - Meal and Drink (subclasses)
-- Discountable (interface, to be added)
+- Discountable (interface )
 - OrderingApp (main class)
 - Class Diagram (see uml_class_diagram.png in repo)
   
